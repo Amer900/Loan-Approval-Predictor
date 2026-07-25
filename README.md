@@ -1,6 +1,6 @@
 Intern ID - CITS5682
 
-# 🏦 Loan Approval Predictor
+# Loan Approval Predictor
 
 An end-to-end machine learning project that predicts whether a loan application will be **approved or rejected** based on applicant financial and demographic data — built to demonstrate a complete, production-style ML workflow from raw data to a deployed prediction interface.
 
@@ -8,17 +8,17 @@ An end-to-end machine learning project that predicts whether a loan application 
 
 ---
 
-## 📋 Project Overview
+## Project Overview
 
 The Loan Approval Predictor is a supervised binary classification project that automates the initial screening decision financial institutions make on loan applications. It walks through the full ML lifecycle: data cleaning, exploratory analysis, feature engineering, training and comparing four different algorithms, hyperparameter tuning, and deploying the final model behind an interactive Streamlit app that returns a prediction with a confidence score.
 
 The project is organized as clean, modular, well-commented Python — each pipeline stage (cleaning, EDA, feature engineering, training, tuning, inference) lives in its own file under `src/`, so any stage can be understood, tested, or reused independently.
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Manually assessing every loan application against dozens of financial and demographic variables is slow and inconsistent across reviewers. This project trains a binary classifier on historical loan application outcomes to predict `Loan_Status` (Approved / Rejected), automating the first-pass screening decision and surfacing which applicant factors most influence approval.
 
-## 📊 Dataset Information
+##  Dataset Information
 
 - **Source**: The classic "Loan Prediction" dataset (614 rows, 13 columns), widely used for introductory classification tasks.
 - **Target variable**: `Loan_Status` (`Y` = Approved, `N` = Rejected)
@@ -40,7 +40,7 @@ Manually assessing every loan application against dozens of financial and demogr
 
 - **Class balance**: ~69% Approved vs. 31% Rejected (moderately imbalanced — see [Results](#-results) for how this shaped model evaluation).
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Category | Tools |
 |---|---|
@@ -52,7 +52,7 @@ Manually assessing every loan application against dozens of financial and demogr
 | Web app | Streamlit |
 | Notebooks | Jupyter |
 
-## 🤖 ML Algorithms Used
+##  ML Algorithms Used
 
 Four classifiers were trained and compared:
 
@@ -65,7 +65,7 @@ Four classifiers were trained and compared:
 
 **Winner: Logistic Regression**, selected by F1-score (see [Results](#-results)) and then tuned via `GridSearchCV`.
 
-## ⚙️ Installation
+##  Installation
 
 ```bash
 # Clone the repository
@@ -80,7 +80,7 @@ source venv/bin/activate      # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## ▶️ Usage
+##  Usage
 
 **Run the full pipeline from scratch** (cleans data, trains all models, tunes the best one, saves final artifacts):
 
@@ -105,7 +105,7 @@ streamlit run app.py
 
 Then open the local URL Streamlit prints (typically `http://localhost:8501`) in your browser, fill in the applicant details form, and click **Predict Loan Approval** to see the result and confidence score.
 
-## 📈 Results
+##  Results
 
 All four models were evaluated on a held-out, stratified 20% test set (123 rows). Because the target is moderately imbalanced (~69/31), models were ranked by **F1-score** rather than accuracy alone.
 
@@ -131,7 +131,7 @@ Tuning matched the baseline's F1 without improving it further — on a dataset t
 
 ![Confusion Matrix - Logistic Regression](outputs/confusion_matrix_tuned_model.png)
 
-## 📁 Folder Structure
+##  Folder Structure
 
 ```
 loan-approval-predictor/
@@ -163,7 +163,7 @@ loan-approval-predictor/
 └── .gitignore
 ```
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 - **Add more features**: employment tenure, existing debt-to-income ratio, or loan purpose could improve predictive power beyond what's available in this dataset.
 - **Try gradient boosting models** (XGBoost, LightGBM) for a potential accuracy/F1 boost over the current linear/tree baselines.
